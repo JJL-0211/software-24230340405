@@ -48,15 +48,17 @@
 ## 3. 目录里都有什么文件？
 
 ```text
-homework1_code_agent/
+homework1/
 ├── run.bat                      # 【一键启动脚本】双击即可使用网页版/命令行/演示/测试
 ├── .env.example                 # API Key 配置模板
 ├── requirements.txt             # 依赖清单
 ├── README.md                    # 本说明文档
 ├── Design.md                    # 设计原理文档（含流程图）
-├── examples/                    # 内置的两个“故意藏了 Bug 的示例代码”，方便立刻演示
-│   ├── buggy_calculator.py      # 含 eval 注入、裸 except、可变默认参数、除零 Bug
-│   └── order_service.py         # 含折扣叠加超 100%、未校验负数价格、圈复杂度偏高等问题
+├── examples/                    # 内置的 4 个“故意藏了 Bug 的示例代码”，方便立刻演示多语言审查
+│   ├── buggy_calculator.py      # Python：含 eval 注入、裸 except、可变默认参数、除零 Bug
+│   ├── order_service.py         # Python：含折扣叠加超 100%、未校验负数价格、圈复杂度偏高等问题
+│   ├── buggy_service.js         # JavaScript：含 eval 注入、空 catch、字符串比较等缺陷
+│   └── BuggyAccount.java        # Java：含 == 比较字符串、裸 catch、余额校验缺失等缺陷
 ├── src/code_agent/              # 核心源码
 │   ├── config.py                # 读取 .env 里的通义千问 API 配置
 │   ├── llm.py                   # 调用通义千问接口 + 网络异常自动重试
@@ -65,7 +67,7 @@ homework1_code_agent/
 │   ├── agent.py                 # 核心大脑：思考 -> 调工具 -> 看结果 -> 回答
 │   ├── cli.py                   # 命令行界面
 │   ├── web.py                   # 网页界面（FastAPI）
-│   └── tools/                   # 5 个工具的具体实现
+│   └── tools/                   # 8 个工具的具体实现
 └── tests/                       # 自动化测试（单元测试 + 真实联网测试）
 ```
 
@@ -78,8 +80,10 @@ homework1_code_agent/
 ```env
 DASHSCOPE_API_KEY=你的通义千问API_Key
 DASHSCOPE_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
-QWEN_MODEL=qwen-plus
+QWEN_MODEL=qwen-flash
 ```
+
+> 默认使用极速 `qwen-flash`，也可按需切换为 `qwen-plus` 或 `qwen-max`。
 
 > **提交作业小提醒**：`.gitignore` 已经排除了 `.env`。如果你要把代码上传到 GitHub / Gitee 或打包发给别人，记得不要把包含个人密钥的 `.env` 发出去（保留 `.env.example` 就够了）。
 

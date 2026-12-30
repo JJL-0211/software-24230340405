@@ -61,29 +61,32 @@
 ## 3. 目录结构一览
 
 ```text
-homework2_workflow_mvp/
+homework2/
 ├── run.bat                      # 【一键启动脚本】双击打开菜单，支持网页/演示/测试
 ├── .env.example                 # API Key 配置模板
 ├── requirements.txt             # 依赖清单
 ├── README.md                    # 本说明文档
 ├── Design.md                    # 架构与详细设计文档（含 Mermaid 流程图）
 ├── examples/
-│   └── buggy_inventory.py       # 内置的带 Bug 库存管理示例代码（含 eval/裸 except 等）
+│   ├── buggy_inventory.py       # Python：带 Bug 库存管理示例（eval / 裸 except / 可变默认参数等）
+│   ├── buggy_inventory.js       # JavaScript：带 Bug 库存管理示例（eval / 空 catch 等）
+│   └── BuggyInventory.java      # Java：带 Bug 库存管理示例（== 比较字符串等）
 ├── src/workflow_mvp/
 │   ├── config.py                # 读取 .env 中的通义千问配置
 │   ├── llm.py                   # 通义千问接口封装（含重试、JSON/代码块提取）
 │   ├── state.py                 # 团队白板(WorkflowState) + 工作群消息(MessageBus)
-│   ├── static_analyzer.py       # 复用自项目 1 的静态 AST 体检工具
+│   ├── static_analyzer.py       # 复用自项目 1 并扩展的多语言静态体检工具
+│   ├── languages.py             # 多语言规范与测试运行器（Python/JS/Java/C++/Go）
 │   ├── engine.py                # 流程调度引擎（顺序/分支/循环/并行/断点续跑）
 │   ├── workflows.py             # 两条内置流水线（全流程开发 / 已有代码审查修复）
-│   ├── cli.py                   # 命令行入口（支持 --task / --file / --resume）
+│   ├── cli.py                   # 命令行入口（支持 --task / --file / --language / --resume）
 │   ├── web.py                   # 可视化流程图网页界面（FastAPI）
 │   └── agents/                  # 5 位 Agent 员工的代码
 │       ├── base.py              # 统一员工接口模板 BaseAgent
 │       ├── coder.py             # 编码 Agent
 │       ├── reviewer.py          # 审查 Agent
 │       ├── fixer.py             # 修复 Agent
-│       ├── tester.py            # 测试验证 Agent（会真的运行 pytest，失败还能自修测试）
+│       ├── tester.py            # 测试验证 Agent（真跑 pytest / node --test / javac，失败还能自修测试）
 │       └── doc_writer.py        # 文档生成 Agent
 └── tests/
     ├── test_unit.py             # 引擎功能、并发、断点恢复、扩展性、Web 接口测试
